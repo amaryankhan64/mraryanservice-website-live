@@ -189,7 +189,7 @@ export const FooterSection: React.FC<FooterSectionProps> = ({
               onClick={() => handleOpenPolicyTab('refund')}
               className="hover:text-white hover:underline transition-colors cursor-pointer"
             >
-              Refund Policy
+              Payment, Refund &amp; Revisions
             </button>
             <span className="text-slate-600">•</span>
             <button

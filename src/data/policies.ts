@@ -2,134 +2,199 @@ export interface PolicySectionData {
   title: string;
   lastUpdated: string;
   summary: string;
-  sections: {
-    heading: string;
-    content: string[];
-  }[];
+  sections: { heading: string; content: string[] }[];
 }
 
-export const PRIVACY_POLICY: PolicySectionData = {
-  title: 'Privacy Policy',
-  lastUpdated: 'October 2026',
-  summary: 'At Mr Aryan Service, client confidentiality and personal data protection are our highest priorities. Your resume, employment history, and personal contact information are strictly protected and never shared or sold.',
-  sections: [
+export const TERMS_CONDITIONS: PolicySectionData = {
+  "title": "Terms & Conditions",
+  "summary": "What is included in your order, what we need from you, and the format of your final CV.",
+  "sections": [
     {
-      heading: '1. Information We Collect',
-      content: [
-        'Personal Identity & Contact Information: Name, phone number, email address, city/state, and professional social profiles (such as LinkedIn) that you voluntarily submit for inclusion in your resume.',
-        'Career & Academic History: Previous employment history, job titles, achievements, educational credentials, certifications, technical skillsets, and portfolio samples provided for resume drafting.',
-        'Order & Communication Records: Messages and specifications exchanged via our official WhatsApp consultation channel regarding your resume requirements.',
-      ],
+      "heading": "1. Orders and scope",
+      "content": [
+        "Before work begins, we confirm the selected service, template, total price, advance, remaining balance and estimated timeline in writing on WhatsApp. Work starts after we receive the agreed advance and the information needed to prepare your CV.",
+        "Your order includes only the services confirmed in writing.",
+        "The first complete watermarked preview is normally sent within 24–36 hours after we receive the agreed advance and all required CV details. See Payment, Refund & Revisions for the full delivery process."
+      ]
     },
     {
-      heading: '2. How Your Information Is Used',
-      content: [
-        'To craft, rewrite, edit, and format customized, ATS-compliant resumes, cover letters, and LinkedIn summaries as requested by you.',
-        'To communicate directly via WhatsApp or phone regarding drafts, revisions, approvals, and final document delivery.',
-        'We strictly DO NOT sell, rent, monetize, or disclose your resume or personal records to third-party recruiters, job boards, advertising networks, or marketing agencies.',
-      ],
+      "heading": "2. Your information and approval",
+      "content": [
+        "Please provide accurate contact details, qualifications, employment dates and other CV information. Check all details in the preview before approving it."
+      ]
     },
     {
-      heading: '3. Portfolio Samples & Anonymization Policy',
-      content: [
-        'Any template showcases, design layouts, or screenshots displayed in our public catalog use fictitious or fully anonymized demo data (masked contact numbers such as +91 98XXX XXXXX and placeholder email addresses).',
-        'Your actual personalized resume will never be published publicly without your explicit written consent.',
-      ],
+      "heading": "3. Final file format",
+      "content": [
+        "We deliver the final CV as a print-ready PDF only. PDF preserves the approved layout, fonts and spacing across devices and in print. Editable Word (.docx) files, Canva edit links and other source files are not included."
+      ]
     },
     {
-      heading: '4. Data Retention & Permanent Deletion',
-      content: [
-        'We retain working drafts for up to 30 days after final delivery solely to assist you with any subsequent revision requests or lost file recovery.',
-        'You may request immediate, permanent deletion of all your source files and working drafts from our editing records at any time by messaging us on our official WhatsApp support (+91 74978 36378).',
-      ],
+      "heading": "4. No hiring guarantee",
+      "content": [
+        "We improve the wording and presentation of your CV. We do not guarantee interviews, job offers or selection."
+      ]
     },
     {
-      heading: '5. Grievance & Privacy Contact',
-      content: [
-        'Data Privacy Officer: Aryan Khan, Founder — Mr Aryan Service.',
-        'Address: Abbaspura, Malerkotla, Punjab 148023, India.',
-        'Official WhatsApp: +91 74978 36378 | Email: amaryankhan64@gmail.com.',
-      ],
-    },
+      "heading": "5. Orders already confirmed",
+      "content": [
+        "These terms apply to new orders. The written terms and deliverables already agreed for earlier orders do not change."
+      ]
+    }
   ],
+  "lastUpdated": "December 2026"
 };
 
-export const TERMS_CONDITIONS: PolicySectionData = {
-  title: 'Terms & Conditions',
-  lastUpdated: 'October 2026',
-  summary: 'These Terms of Service govern the professional resume writing and document formatting services provided by Mr Aryan Service. By engaging our services, you agree to these transparent terms.',
-  sections: [
+export const PRIVACY_POLICY: PolicySectionData = {
+  "title": "Privacy Policy",
+  "summary": "How we use your details to prepare and deliver your CV.",
+  "sections": [
     {
-      heading: '1. Scope of Professional Services',
-      content: [
-        'Mr Aryan Service provides bespoke resume formatting, linear ATS-friendly layout restructuring, keyword optimization, and professional wording refinement.',
-        'Services are provided directly by career specialist Aryan Khan and his dedicated drafting team.',
-        'Final deliverables include both an editable Microsoft Word document (.docx) for ongoing future updates and an export-grade, text-searchable PDF.',
-      ],
+      "heading": "1. Information we use",
+      "content": [
+        "We use the contact, career, education and order information you provide to prepare your CV, communicate about your order, make corrections and deliver your files.",
+        "We do not sell your information or share it for unauthorised marketing."
+      ]
     },
     {
-      heading: '2. Turnaround Times & Delivery SLAs',
-      content: [
-        'Standard Turnaround: First complete drafts are delivered within 24 to 48 business hours after order confirmation and submission of your work history details.',
-        'Express Turnaround: 24-hour priority drafting is available upon prior agreement via WhatsApp.',
-        'Revision Turnaround: Refinement requests submitted during the revision period are processed within 12 to 24 hours.',
-      ],
+      "heading": "2. Drafts and deletion",
+      "content": [
+        "We retain working drafts for up to 30 days after final delivery to help with corrections or file recovery. You can request deletion of working drafts through our official WhatsApp support."
+      ]
     },
     {
-      heading: '3. Client Responsibilities & Accuracy',
-      content: [
-        'You agree to provide truthful, accurate, and verifiable information regarding your career history, designations, dates of employment, and educational credentials.',
-        'Mr Aryan Service formats and refines provided information but does not verify academic degrees or fabricate fictitious work histories.',
-      ],
-    },
-    {
-      heading: '4. Transparent Service Scope & Disclaimer',
-      content: [
-        'Our formatting follows standard ATS-compatible single-column linear structures designed to eliminate table traps, non-standard symbols, and complex parsing errors.',
-        'We do NOT guarantee interview calls, job offers, or candidate selection. Hiring outcomes depend entirely on employer hiring criteria, market competition, and candidate interview performance.',
-        'We do NOT claim algorithmic bypass guarantees; our service focuses on honest, professional presentation.',
-      ],
-    },
+      "heading": "3. Privacy questions",
+      "content": [
+        "For privacy questions, contact Mr Aryan Service on WhatsApp at +91 74978 36378."
+      ]
+    }
   ],
+  "lastUpdated": "December 2026"
 };
 
 export const REFUND_POLICY: PolicySectionData = {
-  title: 'Refund & Revision Policy',
-  lastUpdated: 'October 2026',
-  summary: 'We believe in complete transparency and customer trust. We ensure that you receive dedicated drafting, personalized consultation, and revision support until you are fully satisfied with your resume.',
-  sections: [
+  "title": "Payment, Refund & Revisions",
+  "summary": "Review every page before paying the balance. Receive the final PDF after approval and full payment.",
+  "sections": [
     {
-      heading: '1. Order Intake & Consultation',
-      content: [
-        'Work begins immediately upon confirmation of your preferred Template ID and intake of your career history on WhatsApp.',
-        'You receive direct 1-on-1 drafting guidance from career specialist Aryan Khan.',
-      ],
+      "heading": "1. Payment and delivery",
+      "content": [
+        "We confirm the total price, advance, remaining balance and estimated timeline on WhatsApp before starting.",
+        "The first complete, watermarked preview is normally sent within 24–36 hours after we receive the agreed advance and all required CV details. If a power outage, server issue or computer problem causes a delay, we will share a revised estimate on WhatsApp.",
+        "You can review every page before paying the balance. After you approve the preview and we receive the remaining payment, we send the final print-ready PDF without a watermark."
+      ]
     },
     {
-      heading: '2. Order Cancellation Policy',
-      content: [
-        'If you request cancellation within 2 hours of placing your order and before custom drafting analysis has begun, your cancellation is processed immediately.',
-        'Once drafting analysis has commenced, our team dedicates specialized time to craft your draft.',
-      ],
+      "heading": "2. Revisions",
+      "content": [
+        "You can request corrections within 36 hours of receiving the first complete preview. Corrections requested in that window are free if they are within the agreed scope.",
+        "If a new template, job target or separate version is outside your original order, we will confirm any extra work and charges in writing before starting it."
+      ]
     },
     {
-      heading: '3. 14-Day Free Revisions Guarantee',
-      content: [
-        'Every client receives complimentary, unlimited revisions for up to 14 days following initial draft delivery.',
-        'You may request edits to bullet points, skill adjustments, layout styling, or target job role alignment until you are completely satisfied.',
-      ],
-    },
-    {
-      heading: '4. Final Deliverables Handover',
-      content: [
-        'Upon your review and satisfaction with the draft, final unlocked editable Microsoft Word (.docx) and high-resolution print-ready PDF source files are delivered directly to you.',
-      ],
-    },
-    {
-      heading: '5. Direct Support & Assistance',
-      content: [
-        'To request a revision or discuss any questions, simply message Aryan Khan directly on WhatsApp at +91 74978 36378 with your Template ID and registered name.',
-      ],
-    },
+      "heading": "3. Cancellation and refunds",
+      "content": [
+        "You may request cancellation on WhatsApp within two hours of placing your order, provided custom drafting has not begun.",
+        "If drafting has started, an agreed service was not delivered, or there is a delivery issue, contact us with your order details. We will review the order and explain the next steps in writing. This policy does not limit your applicable consumer rights."
+      ]
+    }
   ],
+  "lastUpdated": "December 2026"
+};
+
+export const HINDI_POLICIES: Record<'terms' | 'privacy' | 'refund', PolicySectionData> = {
+  "terms": {
+    "title": "नियम और शर्तें",
+    "summary": "आपके ऑर्डर में क्या शामिल है, हमें कौन-सी जानकारी चाहिए और अंतिम सीवी किस फ़ॉर्मैट में मिलेगा।",
+    "sections": [
+      {
+        "heading": "1. ऑर्डर और सेवा का दायरा",
+        "content": [
+          "काम शुरू करने से पहले चुनी हुई सेवा, टेम्पलेट, कुल कीमत, अग्रिम भुगतान, बाकी रकम और अनुमानित समय की पुष्टि WhatsApp पर लिखित में करेंगे। तय अग्रिम भुगतान और सीवी की ज़रूरी जानकारी मिलने पर काम शुरू होगा।",
+          "ऑर्डर में सिर्फ़ लिखित रूप से तय सेवाएँ शामिल हैं।",
+          "अग्रिम भुगतान और पूरी जानकारी मिलने के बाद पहला पूरा वॉटरमार्क वाला प्रीव्यू आम तौर पर 24–36 घंटे में भेजा जाता है। पूरी जानकारी के लिए ‘भुगतान, रिफंड और सुधार’ पढ़ें।"
+        ]
+      },
+      {
+        "heading": "2. आपकी जानकारी और मंज़ूरी",
+        "content": [
+          "कृपया संपर्क विवरण, योग्यता, नौकरी की तारीखें और बाकी जानकारी सही दें। मंज़ूरी देने से पहले प्रीव्यू में सभी विवरण जाँच लें।"
+        ]
+      },
+      {
+        "heading": "3. अंतिम फ़ाइल का फ़ॉर्मैट",
+        "content": [
+          "अंतिम सीवी सिर्फ़ प्रिंट के लिए तैयार PDF में मिलेगा। स्क्रीन और प्रिंट में आपका मंज़ूर किया हुआ लेआउट, फ़ॉन्ट और स्पेसिंग वैसी ही रहती है। एडिट करने योग्य Word (.docx), Canva एडिट लिंक और अन्य सोर्स फ़ाइलें शामिल नहीं हैं।"
+        ]
+      },
+      {
+        "heading": "4. नौकरी की गारंटी नहीं",
+        "content": [
+          "हम आपके सीवी की भाषा और प्रस्तुति बेहतर करते हैं। इंटरव्यू, नौकरी के ऑफ़र या चयन की गारंटी नहीं देते।"
+        ]
+      },
+      {
+        "heading": "5. पहले से तय ऑर्डर",
+        "content": [
+          "ये शर्तें नए ऑर्डर पर लागू हैं। पुराने ऑर्डर के लिए लिखित रूप से तय शर्तें और फ़ाइलें नहीं बदलेंगी।"
+        ]
+      }
+    ],
+    "lastUpdated": "दिसंबर 2026"
+  },
+  "privacy": {
+    "title": "गोपनीयता नीति",
+    "summary": "सीवी बनाने और भेजने के लिए हम आपकी जानकारी का कैसे इस्तेमाल करते हैं।",
+    "sections": [
+      {
+        "heading": "1. जानकारी का इस्तेमाल",
+        "content": [
+          "आपके दिए संपर्क विवरण, काम, पढ़ाई और ऑर्डर की जानकारी का इस्तेमाल सीवी बनाने, ऑर्डर के बारे में बात करने, सुधार करने और फ़ाइलें भेजने के लिए होता है।",
+          "हम आपकी जानकारी न बेचते हैं, न बिना अनुमति मार्केटिंग के लिए साझा करते हैं।"
+        ]
+      },
+      {
+        "heading": "2. ड्राफ़्ट और हटाने का अनुरोध",
+        "content": [
+          "सुधार या खोई हुई फ़ाइल वापस पाने में मदद के लिए हम अंतिम डिलीवरी के बाद ड्राफ़्ट 30 दिन तक रखते हैं। ड्राफ़्ट हटवाने के लिए हमारे आधिकारिक WhatsApp पर अनुरोध कर सकते हैं।"
+        ]
+      },
+      {
+        "heading": "3. गोपनीयता से जुड़े सवाल",
+        "content": [
+          "गोपनीयता से जुड़े सवालों के लिए MR Aryan Service के WhatsApp +91 74978 36378 पर संपर्क करें।"
+        ]
+      }
+    ],
+    "lastUpdated": "दिसंबर 2026"
+  },
+  "refund": {
+    "title": "भुगतान, रिफंड और सुधार",
+    "summary": "बाकी भुगतान से पहले सभी पेज देखें। मंज़ूरी और पूरा भुगतान मिलने पर अंतिम PDF पाएँ।",
+    "sections": [
+      {
+        "heading": "1. भुगतान और डिलीवरी",
+        "content": [
+          "काम शुरू करने से पहले कुल कीमत, अग्रिम भुगतान, बाकी रकम और अनुमानित समय की पुष्टि WhatsApp पर करेंगे।",
+          "तय अग्रिम भुगतान और सीवी की पूरी जानकारी मिलने के बाद पहला पूरा वॉटरमार्क वाला प्रीव्यू आम तौर पर 24–36 घंटे में भेजा जाता है। बिजली, सर्वर या कंप्यूटर की दिक्कत से देरी होने पर WhatsApp पर नया अनुमानित समय बताएँगे।",
+          "बाकी भुगतान से पहले आप सभी पेज देख सकते हैं। आपकी मंज़ूरी और बाकी भुगतान मिलने पर बिना वॉटरमार्क वाला प्रिंट के लिए तैयार PDF भेजेंगे।"
+        ]
+      },
+      {
+        "heading": "2. सुधार",
+        "content": [
+          "पहला पूरा प्रीव्यू मिलने के बाद 36 घंटे के अंदर सुधार माँग सकते हैं। इस समय में माँगे गए और तय काम के दायरे में आने वाले सुधारों का अलग शुल्क नहीं लगेगा।",
+          "अगर नया टेम्पलेट, नया नौकरी लक्ष्य या अलग वर्ज़न मूल ऑर्डर में शामिल नहीं है, तो उसका अतिरिक्त काम और शुल्क शुरू करने से पहले लिखित में तय करेंगे।"
+        ]
+      },
+      {
+        "heading": "3. रद्द करना और रिफंड",
+        "content": [
+          "ऑर्डर देने के दो घंटे के अंदर WhatsApp पर रद्द करने का अनुरोध कर सकते हैं, बशर्ते आपके सीवी का ड्राफ़्ट बनाना शुरू न हुआ हो।",
+          "अगर ड्राफ़्ट बनाना शुरू हो चुका है, तय सेवा नहीं मिली या डिलीवरी में दिक्कत है, तो ऑर्डर की जानकारी के साथ हमसे संपर्क करें। हम ऑर्डर देखकर अगला कदम लिखित में बताएँगे। यह नीति आपके लागू उपभोक्ता अधिकारों को सीमित नहीं करती।"
+        ]
+      }
+    ],
+    "lastUpdated": "दिसंबर 2026"
+  }
 };

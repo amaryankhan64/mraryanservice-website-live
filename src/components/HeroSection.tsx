@@ -203,7 +203,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
             <div className="min-w-0 flex-1">
               <div className="text-[11px] sm:text-sm font-bold text-slate-900 truncate">Dual Source Deliverables</div>
-              <div className="text-[9px] sm:text-xs text-slate-500 truncate">Editable Word (.docx) &amp; PDF</div>
+              <div className="text-[9px] sm:text-xs text-slate-500 truncate">Print-ready PDF only</div>
             </div>
           </div>
 
@@ -224,8 +224,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <Clock className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0 flex-1">
-              <div className="text-[11px] sm:text-sm font-bold text-slate-900 truncate">24–48h Fast Delivery</div>
-              <div className="text-[9px] sm:text-xs text-slate-500 truncate">First draft in 24 to 48 hrs</div>
+              <div className="text-[11px] sm:text-sm font-bold text-slate-900 truncate">24–36h First Preview</div>
+              <div className="text-[9px] sm:text-xs text-slate-500 truncate">After advance and all details</div>
             </div>
           </div>
 

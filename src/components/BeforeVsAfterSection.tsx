@@ -96,7 +96,7 @@ export const BeforeVsAfterSection: React.FC = () => {
                   </li>
                   <li className="flex items-center gap-1">
                     <CheckCircle2 className="w-3 h-3 text-emerald-600 shrink-0" />
-                    <span>Fully text-searchable PDF and Word .docx</span>
+                    <span>Text-searchable, print-ready PDF</span>
                   </li>
                 </ul>
               </div>

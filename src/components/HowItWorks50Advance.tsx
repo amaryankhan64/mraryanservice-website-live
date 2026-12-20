@@ -13,19 +13,19 @@ export const HowItWorks50Advance: React.FC = () => {
     {
       num: '02',
       title: 'Share Profile & Career Goals',
-      desc: 'Send your existing CV or employment history. Aryan Khan directly reviews your profile, target industry, and career objectives.',
+      desc: 'Share your CV or work history. We confirm the scope, price, advance and timeline on WhatsApp before starting.',
       badge: 'Consultation',
     },
     {
       num: '03',
-      title: 'First Draft in 24–48 Hours',
-      desc: 'Receive your complete re-written draft with clear linear section headers and bullet points. Review line-by-line and request any refinements.',
+      title: 'First Preview in 24–36 Hours',
+      desc: 'After your advance and complete details are received, review a watermarked preview of every page before paying the balance.',
       badge: 'Fast Turnaround',
     },
     {
       num: '04',
-      title: 'Final Word & PDF Handover',
-      desc: 'Once you approve the draft, receive both editable Microsoft Word (.docx) for ongoing future updates and print-ready high-resolution PDF.',
+      title: 'Final PDF After Full Payment',
+      desc: 'After you approve the preview and pay the balance, we send the final PDF without a watermark. Editable Word and source files are not included.',
       badge: 'Final Delivery',
     },
   ];

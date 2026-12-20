@@ -109,10 +109,10 @@ export const MrAryanCareerGuideSection: React.FC<MrAryanCareerGuideSectionProps>
                 <span className="text-emerald-400 font-black text-base mt-0.5 shrink-0">✓</span>
                 <div>
                   <div className="font-bold text-white text-sm sm:text-[15px]">
-                    Dual Source Deliverables
+                    Final Resume in PDF
                   </div>
                   <div className="text-xs text-slate-400 mt-1 leading-snug">
-                    Microsoft Word (.docx) और हाई-रेज़ोल्यूशन प्रिंटेबल PDF फाइल्स।
+                    Final CV सिर्फ़ print-ready PDF में मिलता है।
                   </div>
                 </div>
               </div>
@@ -122,7 +122,7 @@ export const MrAryanCareerGuideSection: React.FC<MrAryanCareerGuideSectionProps>
                 <span className="text-emerald-400 font-black text-base mt-0.5 shrink-0">✓</span>
                 <div>
                   <div className="font-bold text-white text-sm sm:text-[15px]">
-                    Fast 24–48h SLA Delivery
+                    First Preview in 24–36 Hours
                   </div>
                   <div className="text-xs text-slate-400 mt-1 leading-snug">
                     प्राथमिकता ड्राफ्टिंग और डायरेक्ट व्हाट्सएप अपडेट्स।

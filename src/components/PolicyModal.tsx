@@ -1,193 +1,94 @@
-import React, { useEffect } from 'react';
-import { X, ShieldCheck, RefreshCw, Lock, CheckCircle2, MessageSquare } from 'lucide-react';
-import { PRIVACY_POLICY, TERMS_CONDITIONS, REFUND_POLICY, PolicySectionData } from '../data/policies';
+import { useEffect, useRef, useState } from 'react';
+import { X } from 'lucide-react';
+import { PRIVACY_POLICY, TERMS_CONDITIONS, REFUND_POLICY, HINDI_POLICIES } from '../data/policies';
 import { WHATSAPP_SUPPORT_PHONE } from '../data/templates';
 
 export type PolicyTab = 'privacy' | 'refund' | 'terms';
 
-interface PolicyModalProps {
+const policies = {
+  terms: TERMS_CONDITIONS,
+  privacy: PRIVACY_POLICY,
+  refund: REFUND_POLICY,
+} as const;
+const tabs = ['terms', 'privacy', 'refund'] as const;
+
+interface Props {
   isOpen: boolean;
   activeTab: PolicyTab;
   onTabChange: (tab: PolicyTab) => void;
   onClose: () => void;
 }
 
-export const PolicyModal: React.FC<PolicyModalProps> = ({
-  isOpen,
-  activeTab,
-  onTabChange,
-  onClose,
-}) => {
-  // Lock background scrolling and handle ESC key
+export function PolicyModal({ isOpen, activeTab, onTabChange, onClose }: Props) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const body = useRef<HTMLDivElement>(null);
+  const [language, setLanguage] = useState<'en' | 'hi'>('en');
+  const selectedPolicies = language === 'hi' ? HINDI_POLICIES : policies;
+  const policy = selectedPolicies[activeTab];
+
   useEffect(() => {
-    if (!isOpen) return;
-
-    const originalOverflow = document.body.style.overflow;
+    const element = dialog.current;
+    if (!isOpen || !element) return;
+    const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-
+    element.showModal();
     return () => {
-      document.body.style.overflow = originalOverflow;
-      window.removeEventListener('keydown', handleKeyDown);
+      element.close();
+      document.body.style.overflow = previousOverflow;
     };
-  }, [isOpen, onClose]);
+  }, [isOpen]);
 
-  if (!isOpen) return null;
-
-  let policyData: PolicySectionData = PRIVACY_POLICY;
-  if (activeTab === 'refund') policyData = REFUND_POLICY;
-  if (activeTab === 'terms') policyData = TERMS_CONDITIONS;
-
-  const handleWhatsAppHelp = () => {
-    const text = encodeURIComponent(
-      `Hello Aryan bhai, I have a question regarding your ${policyData.title}. Please clarify.`
-    );
-    window.open(`https://wa.me/${WHATSAPP_SUPPORT_PHONE}?text=${text}`, '_blank', 'noopener,noreferrer');
-  };
+  useEffect(() => { if (body.current) body.current.scrollTop = 0; }, [activeTab, isOpen, language]);
 
   return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="policy-modal-title"
-      onClick={onClose}
-      className="fixed inset-0 z-[9999] overflow-y-auto bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 animate-in fade-in duration-200"
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        className="bg-white rounded-3xl w-full max-w-3xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200 text-left relative"
-      >
-        
-        {/* Modal Header */}
-        <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-slate-50">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-blue-50 text-[#2563EB] border border-blue-200 flex items-center justify-center font-bold shrink-0">
-              {activeTab === 'privacy' && <ShieldCheck className="w-5 h-5 text-blue-600" />}
-              {activeTab === 'refund' && <RefreshCw className="w-5 h-5 text-emerald-600" />}
-              {activeTab === 'terms' && <Lock className="w-5 h-5 text-indigo-600" />}
-            </div>
+    <dialog ref={dialog} lang={language} aria-labelledby="policy-modal-title"
+      onCancel={event => { event.preventDefault(); onClose(); }}
+      className="fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none border-0 bg-white p-0 text-slate-900">
+      <div className="flex h-full flex-col">
+        <header className="shrink-0 border-b border-slate-200 bg-white px-4 py-3 sm:px-8">
+          <div className="mx-auto flex max-w-4xl items-start justify-between gap-3">
             <div>
-              <div className="flex items-center gap-2">
-                <h2 id="policy-modal-title" className="text-base sm:text-xl font-black text-slate-900 tracking-tight">
-                  {policyData.title}
-                </h2>
-                <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                  Verified Legal Terms
-                </span>
-              </div>
-              <p className="text-xs text-slate-500">
-                Mr Aryan Service • Last Updated: {policyData.lastUpdated}
-              </p>
+              <p className="text-xs font-semibold tracking-wide text-blue-700">MR ARYAN SERVICE</p>
+              <h2 id="policy-modal-title" className="mt-1 text-xl font-bold sm:text-3xl">{policy.title}</h2>
             </div>
-          </div>
-
-          <button
-            onClick={onClose}
-            aria-label="Close policy modal"
-            className="p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-200 transition-colors cursor-pointer shrink-0"
-          >
-            <X className="w-5 h-5" />
-          </button>
-        </div>
-
-        {/* Tab Selection */}
-        <div className="flex border-b border-slate-200 bg-slate-100/80 p-1.5 gap-1.5 text-xs sm:text-sm font-semibold">
-          <button
-            onClick={() => onTabChange('privacy')}
-            className={`flex-1 py-2 sm:py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-              activeTab === 'privacy'
-                ? 'bg-white text-blue-700 shadow-xs font-bold border border-slate-200'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-            }`}
-          >
-            <ShieldCheck className="w-4 h-4 text-blue-600" />
-            <span>Privacy Policy</span>
-          </button>
-
-          <button
-            onClick={() => onTabChange('terms')}
-            className={`flex-1 py-2 sm:py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-              activeTab === 'terms'
-                ? 'bg-white text-indigo-700 shadow-xs font-bold border border-slate-200'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-            }`}
-          >
-            <Lock className="w-4 h-4 text-indigo-600" />
-            <span>Terms &amp; Conditions</span>
-          </button>
-
-          <button
-            onClick={() => onTabChange('refund')}
-            className={`flex-1 py-2 sm:py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
-              activeTab === 'refund'
-                ? 'bg-white text-emerald-700 shadow-xs font-bold border border-slate-200'
-                : 'text-slate-600 hover:text-slate-900 hover:bg-white/60'
-            }`}
-          >
-            <RefreshCw className="w-4 h-4 text-emerald-600" />
-            <span>Refund Policy</span>
-          </button>
-        </div>
-
-        {/* Tab Summary Callout */}
-        <div className="bg-slate-50 px-6 py-3 border-b border-slate-200/80 text-xs sm:text-sm text-slate-700">
-          <p className="italic text-slate-600 leading-relaxed">
-            {policyData.summary}
-          </p>
-        </div>
-
-        {/* Tab Body with Full Legal Sections */}
-        <div className="flex-1 overflow-y-auto p-5 sm:p-7 space-y-6 text-xs sm:text-sm text-slate-700 leading-relaxed">
-          {policyData.sections.map((sec, idx) => (
-            <div key={idx} className="space-y-2 border-b border-slate-100 pb-4 last:border-b-0 last:pb-0">
-              <h3 className="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-2">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 shrink-0" />
-                <span>{sec.heading}</span>
-              </h3>
-              <div className="space-y-1.5 pl-3 sm:pl-4">
-                {sec.content.map((bullet, bIdx) => (
-                  <p key={bIdx} className="text-slate-600 leading-relaxed">
-                    {bullet}
-                  </p>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Modal Footer with Direct Inquiry */}
-        <div className="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-1.5 text-xs text-slate-500">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-            <span>Authentic &amp; Enforceable Policy • Mr Aryan Service</span>
-          </div>
-
-          <div className="flex items-center gap-2 w-full sm:w-auto">
-            <button
-              onClick={handleWhatsAppHelp}
-              className="py-2 px-3.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-all"
-            >
-              <MessageSquare className="w-3.5 h-3.5" />
-              <span>Questions? WhatsApp Us</span>
-            </button>
-
-            <button
-              onClick={onClose}
-              className="py-2 px-5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs cursor-pointer transition-all"
-            >
-              Close
+            <button type="button" aria-label={language === "hi" ? "नीति बंद करें" : "Close policy"} autoFocus onClick={onClose}
+              className="flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-300 px-2.5 py-2 text-sm font-semibold hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-blue-600">
+              <X aria-hidden="true" className="size-4" /> {language === "hi" ? "बंद करें" : "Close"}
             </button>
           </div>
+          <div className="mx-auto mt-2 flex max-w-4xl gap-1" role="group" aria-label="Language / भाषा">
+            {(['en', 'hi'] as const).map(item => (
+              <button key={item} type="button" lang={item} aria-pressed={language === item}
+                onClick={() => setLanguage(item)}
+                className={`rounded-lg border px-3 py-1.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-blue-600 ${language === item ? 'border-blue-700 bg-blue-50 text-blue-800' : 'border-slate-200 text-slate-700'}`}>
+                {item === 'en' ? 'English' : 'हिन्दी'}
+              </button>
+            ))}
+          </div>
+          <nav aria-label={language === "hi" ? "नीतियाँ" : "Policies"} className="mx-auto mt-3 flex max-w-4xl flex-wrap gap-1.5 sm:gap-2">
+            {tabs.map(tab => (
+              <button key={tab} type="button" aria-pressed={activeTab === tab} onClick={() => onTabChange(tab)}
+                className={`rounded-lg px-2.5 py-2 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-blue-600 sm:px-3 sm:text-sm ${activeTab === tab ? 'bg-blue-700 text-white' : 'bg-slate-100 text-slate-800 hover:bg-slate-200'}`}>
+                {selectedPolicies[tab].title}
+              </button>
+            ))}
+          </nav>
+        </header>
+        <div ref={body} tabIndex={0} role="region" aria-label={language === "hi" ? "नीति का पाठ" : "Policy text"} className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-5 sm:px-8 sm:py-8">
+          <article className="mx-auto max-w-4xl">
+            <p className="text-sm text-slate-500">{language === "hi" ? "आख़िरी अपडेट:" : "Last updated:"} {policy.lastUpdated}</p>
+            <p className="mt-2 text-base leading-relaxed text-slate-700">{policy.summary}</p>
+            {policy.sections.map(section => (
+              <section key={section.heading} className="mt-6 border-t border-slate-200 pt-4">
+                <h3 className="text-lg font-bold">{section.heading}</h3>
+                {section.content.map(paragraph => <p key={paragraph} className="mt-2 text-base leading-relaxed text-slate-700">{paragraph}</p>)}
+              </section>
+            ))}
+            <a className="mt-7 inline-block font-semibold text-blue-700 underline" href={`https://wa.me/${WHATSAPP_SUPPORT_PHONE}`}
+              target="_blank" rel="noopener noreferrer">{language === "hi" ? "सवाल हैं? WhatsApp पर हमसे संपर्क करें" : "Questions? Contact us on WhatsApp"}</a>
+          </article>
         </div>
-
       </div>
-    </div>
+    </dialog>
   );
-};
+}

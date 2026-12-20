@@ -11,7 +11,7 @@ const TICKER_ITEMS = [
   {
     icon: <FileText className="w-3.5 h-3.5 text-blue-300 shrink-0" />,
     label: 'FINAL DELIVERY',
-    detail: 'Editable Word (.docx) + Print-Ready PDF with ATS Font Embeds',
+    detail: 'Print-ready PDF only',
     highlight: false,
   },
   {
@@ -22,7 +22,7 @@ const TICKER_ITEMS = [
   },
   {
     icon: <Clock className="w-3.5 h-3.5 text-amber-300 shrink-0" />,
-    label: '24–48H FAST TURNAROUND',
+    label: '24–36H FIRST PREVIEW',
     detail: 'Priority drafting & direct 1-on-1 revision support',
     highlight: false,
   },
