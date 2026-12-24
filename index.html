@@ -396,7 +396,7 @@ grid.addEventListener("click", async e=>{
   dialog.querySelector("img").replaceWith(initial);
   if(!dialog.open)dialog.showModal();
   dialog.querySelector(".close").focus({preventScroll:true});
-  try{await full.decode();if(request===previewRequest&&dialog.open)dialog.querySelector("img").replaceWith(full)}catch{}
+  try{await full.decode();if(request===previewRequest&&dialog.open){dialog.querySelector("img").replaceWith(full);window.MRATracking?.report("ResumePreviewOpen",{code:pr(Number(id))})}}catch{}
 });
 dialog.addEventListener("close",()=>{previewRequest++});
 
@@ -406,8 +406,8 @@ function review(){let r=data.reviews[ri];document.querySelector('#reviewName').t
 setInterval(()=>{if(!rpause&&!document.querySelector('#reviewCard').matches(':hover,:focus-within')){ri=(ri+1)%data.reviews.length;review()}},3800);review();
 const policyDialog=document.createElement('dialog');policyDialog.className='policy-dialog';policyDialog.innerHTML='<div class="policy-head"><button id="policyClose" type="button">Close ×</button><div class="lang-choice"><button data-lang="en">English</button><button data-lang="hi">हिन्दी</button></div></div><div class="policy-body" id="policyBody"></div>';document.body.append(policyDialog);
 let activePolicy='terms',lang='en';
-function renderPolicy(){const policy=lang==='hi'?data.policies.hindi[activePolicy]:data.policies[activePolicy],body=policyDialog.querySelector('#policyBody');body.replaceChildren();let title=document.createElement('h2');title.textContent=policy.title;body.append(title);let date=document.createElement('small');date.textContent=policy.lastUpdated;body.append(date);let summary=document.createElement('p');summary.textContent=policy.summary;body.append(summary);for(let section of policy.sections){let h=document.createElement('h3');h.textContent=section.heading;body.append(h);for(let txt of section.content){let p=document.createElement('p');p.textContent=txt;body.append(p)}}policyDialog.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.lang===lang)))}
-document.querySelectorAll('[data-policy]').forEach(btn=>btn.onclick=()=>{activePolicy=btn.dataset.policy;lang='en';renderPolicy();policyDialog.showModal();policyDialog.scrollTop=0});policyDialog.querySelector('#policyClose').onclick=()=>policyDialog.close();policyDialog.querySelectorAll('[data-lang]').forEach(btn=>btn.onclick=()=>{lang=btn.dataset.lang;renderPolicy();policyDialog.scrollTop=0});
+function renderPolicy(){const policy=lang==='hi'?data.policies.hindi[activePolicy]:data.policies[activePolicy],body=policyDialog.querySelector('#policyBody');body.replaceChildren();let title=document.createElement('h2');title.textContent=policy.title;body.append(title);let date=document.createElement('small');date.textContent=policy.lastUpdated;body.append(date);let summary=document.createElement('p');summary.textContent=policy.summary;body.append(summary);for(let section of policy.sections){let h=document.createElement('h3');h.textContent=section.heading;body.append(h);for(let txt of section.content){let p=document.createElement('p');p.textContent=txt;body.append(p)}}if(activePolicy==='privacy'){let note=document.createElement('p');note.textContent=lang==='hi'?'आपकी अनुमति से Meta Pixel वेबसाइट विज़िट, रिज्यूमे और पॉलिसी प्रीव्यू तथा संपर्क लिंक क्लिक मापता है। मना करने या विकल्प बदलने पर साइट का उपयोग जारी रहेगा। हमारी इवेंट कोडिंग रिज्यूमे या भुगतान स्क्रीनशॉट की सामग्री नहीं भेजती।':'With permission, Meta Pixel measures site visits, resume and policy previews and outbound contact clicks. You can decline or change your choice using Privacy choices in the footer; the site remains usable. Our event code does not send resume or payment screenshot content.';body.append(note)}policyDialog.querySelectorAll('[data-lang]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.lang===lang)))}
+document.querySelectorAll('[data-policy]').forEach(btn=>btn.onclick=()=>{activePolicy=btn.dataset.policy;lang='en';renderPolicy();policyDialog.showModal();policyDialog.scrollTop=0;window.MRATracking?.report('PolicyOpen',{type:activePolicy})});policyDialog.querySelector('#policyClose').onclick=()=>policyDialog.close();policyDialog.querySelectorAll('[data-lang]').forEach(btn=>btn.onclick=()=>{lang=btn.dataset.lang;renderPolicy();policyDialog.scrollTop=0});
 const rail=document.querySelector('#proofrail');
 const receiptCards=[...rail.querySelectorAll('.actual-receipt')];
 let proofIndex=0,proofTouch=0,lastProofChange=Date.now(),proofVisible=false,proofPaused=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -429,7 +429,7 @@ rail.addEventListener('click',async e=>{
  try{await pic.decode()}catch{return}
  proofDialog.querySelector('img').replaceWith(pic);
  if(!proofDialog.open)proofDialog.showModal();
- proofDialog.querySelector('.close').focus({preventScroll:true});
+ proofDialog.querySelector('.close').focus({preventScroll:true});window.MRATracking?.report('PaymentProofOpen',{});
 });
 
 const playProof=document.querySelector('#proofPlay');
@@ -438,4 +438,92 @@ playProof.addEventListener('click',()=>{proofPaused=!proofPaused;setProofPause()
 const watchProof=new IntersectionObserver(entries=>{proofVisible=entries.some(e=>e.isIntersecting);lastProofChange=Date.now()},{threshold:0.25});watchProof.observe(rail);
 proofDialog.addEventListener('close',()=>{lastProofChange=Date.now()});
 setInterval(()=>{if(!proofVisible||proofPaused||document.hidden||proofDialog.open)return;const hover=matchMedia('(hover: hover)').matches&&rail.matches(':hover');const focus=rail.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');if(hover||focus){lastProofChange=Date.now();return}if(Date.now()-lastProofChange>=6000)showProof(proofIndex+1)},500);
+</script><style>
+#mras-tracking-banner{position:fixed;z-index:1000;left:16px;right:16px;bottom:14px;max-width:540px;margin:auto;padding:13px 16px;border-radius:14px;border:1px solid #cad9ee;background:#fff;color:#102039;box-shadow:0 10px 25px #10203933;font:14px/1.45 system-ui,sans-serif}
+#mras-tracking-banner[hidden]{display:none!important}#mras-tracking-banner p{margin:4px 0 9px}#mras-tracking-banner .mras-choice{display:flex;gap:8px;flex-wrap:wrap}#mras-tracking-banner button{min-height:40px;border:1px solid #174997;border-radius:8px;padding:7px 14px;font:600 14px system-ui,sans-serif;cursor:pointer}#mras-allow{background:#174997;color:white}#mras-deny{background:white;color:#174997}#mras-tracking-manage{border:0;background:transparent;color:inherit;text-decoration:underline;font:inherit;cursor:pointer}#mras-tracking-banner button:focus-visible,#mras-tracking-manage:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+</style>
+<aside id="mras-tracking-banner" hidden aria-label="Optional advertising measurement and privacy">
+<strong>Privacy choices / गोपनीयता विकल्प</strong>
+<p>With your permission, we use Meta Pixel to measure website visits, resume and policy previews, and outbound contact clicks. Meta may use cookies/device and page information for ad measurement. No resume or payment screenshot content is sent by our event code.</p>
+<p>आपकी अनुमति से ही Meta Pixel वेबसाइट विज़िट व बटन क्लिक्स मापेगा। मना करने पर भी वेबसाइट पूरी तरह काम करेगी।</p>
+<div class="mras-choice"><button type="button" id="mras-allow">Allow / अनुमति दें</button><button type="button" id="mras-deny">Decline / मना करें</button></div>
+</aside>
+<script>
+(function(){
+'use strict';
+const PIXEL='1325122076459058', KEY='mras_meta_consent_v1';
+const banner=document.getElementById('mras-tracking-banner'), allow=document.getElementById('mras-allow'), deny=document.getElementById('mras-deny');
+let consent=false, started=false, pageSent=false;
+function preference(){try{return localStorage.getItem(KEY)}catch(e){return null}}
+function save(v){try{localStorage.setItem(KEY,v)}catch(e){}}
+function stripUnsafeURL(){
+ try {
+   const u=new URL(location.href);let changed=false;
+   for(const k of Array.from(u.searchParams.keys())){
+      const v=u.searchParams.get(k)||'';
+      if(k==='fbclid'&&/^[A-Za-z0-9_-]{10,500}$/.test(v))continue;
+      if(k==='utm_source'&&/^(facebook|instagram|meta|fb|ig)$/i.test(v))continue;
+      if(k==='utm_medium'&&/^(paid|cpc|social|paid_social)$/i.test(v))continue;
+      u.searchParams.delete(k);changed=true;
+   }
+   if(u.hash&&!/^#(?:home|designs|payments|process|services|policies|footer|reviews)$/i.test(u.hash)){u.hash='';changed=true}
+   if(changed)history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+ } catch(e){}
+}
+function start(){
+ if(!consent)return;
+ if(!started){
+   stripUnsafeURL();
+   !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+   fbq('set','autoConfig',false,PIXEL);fbq('consent','grant');fbq('init',PIXEL);started=true;
+ }else fbq('consent','grant');
+ if(!pageSent){fbq('track','PageView');pageSent=true}
+}
+function report(kind,params){
+ if(!consent||!started||typeof window.fbq!=='function')return;
+ // Strict allow-list: never pass freeform text, URL destinations, customer names or financial details.
+ if(kind==='ResumePreviewOpen'){
+   if(!/^PR(?:00[1-9]|0[1-9][0-9]|10[0-5])$/.test(params.code||''))return;
+   fbq('track','ViewContent',{content_ids:[params.code],content_type:'product'});
+   fbq('trackCustom','ResumePreviewOpen',{resume_code:params.code});
+ }else if(kind==='WhatsAppClick'){
+   fbq('track','Contact',{contact_method:'whatsapp'});
+   fbq('trackCustom','WhatsAppClick',{platform:'whatsapp'});
+ }else if(kind==='SocialClick'){
+   if(['instagram','facebook','google','linkedin'].includes(params.platform))fbq('trackCustom',kind,{platform:params.platform});
+ }else if(kind==='PolicyOpen'){
+   if(['terms','privacy','refund'].includes(params.type))fbq('trackCustom',kind,{policy_type:params.type});
+ }else if(kind==='PaymentProofOpen')fbq('trackCustom',kind,{section:'payment_proofs'});
+}
+window.MRATracking=Object.freeze({report});
+function choose(v){
+ save(v);consent=v==='granted';banner.hidden=true;
+ if(consent)start();
+ else if(started&&typeof window.fbq==='function'){
+   fbq('consent','revoke');
+   pageSent=false;
+   for(const cookie of ['_fbp','_fbc']){
+      document.cookie=cookie+'=; Max-Age=0; Path=/; SameSite=Lax; Secure';
+      document.cookie=cookie+'=; Max-Age=0; Path=/; Domain=.mraryanservice.in; SameSite=Lax; Secure';
+   }
+ }
+}
+allow.addEventListener('click',()=>choose('granted'));deny.addEventListener('click',()=>choose('denied'));
+const manage=document.createElement('button');manage.type='button';manage.id='mras-tracking-manage';manage.textContent='Privacy choices / गोपनीयता विकल्प';
+manage.addEventListener('click',()=>{banner.hidden=false;allow.focus()});
+document.querySelector('footer .wrap')?.append(manage);
+const v=preference();if(v==='granted'){consent=true;start()}else if(v!=='denied')banner.hidden=false;
+function outbound(e){
+ const a=e.target.closest?.('a[href]');if(!a)return;
+ let u;try{u=new URL(a.href,location.href)}catch{return}
+ const h=u.hostname.toLowerCase();
+ if(h==='wa.me'||h==='whatsapp.com'||h.endsWith('.whatsapp.com'))report('WhatsAppClick',{});
+ else if(h==='instagram.com'||h.endsWith('.instagram.com'))report('SocialClick',{platform:'instagram'});
+ else if(h==='facebook.com'||h.endsWith('.facebook.com'))report('SocialClick',{platform:'facebook'});
+ else if(a.id==='googleReviewLink'||a.classList.contains('social-google')||h==='g.page'||h==='maps.app.goo.gl')report('SocialClick',{platform:'google'});
+ else if(h==='linkedin.com'||h.endsWith('.linkedin.com'))report('SocialClick',{platform:'linkedin'});
+}
+document.addEventListener('click',outbound,true);
+document.addEventListener('auxclick',e=>{if(e.button===1)outbound(e)},true);
+})();
 </script></body></html>
