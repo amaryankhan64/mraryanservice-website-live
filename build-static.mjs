@@ -10,3 +10,6 @@ const proofParts=["payment-proof-bundle-01.bin","payment-proof-bundle-02.bin"];
 writeFileSync("dist/.payment-proofs.zip",Buffer.concat(proofParts.map(f=>readFileSync(f))));
 execFileSync("unzip",["-q","-o","dist/.payment-proofs.zip","-d","dist"],{stdio:"inherit"});
 rmSync("dist/.payment-proofs.zip");
+
+// Copy the two approved responsive footer backgrounds into the deployed assets folder.
+for (const f of ['footer-approved-desktop.jpg','footer-approved-phone.jpg']) copyFileSync('assets/'+f,'dist/assets/'+f);
