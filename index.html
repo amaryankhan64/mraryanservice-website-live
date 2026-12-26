@@ -456,8 +456,8 @@ setInterval(()=>{if(!proofVisible||proofPaused||document.hidden||proofDialog.ope
 </style>
 <aside id="mras-tracking-banner" hidden aria-label="Optional advertising measurement and privacy">
 <strong>Privacy choices / गोपनीयता विकल्प</strong>
-<p>With your permission, we use Meta Pixel to measure website visits, resume and policy previews, and outbound contact clicks. Meta may use cookies/device and page information for ad measurement. No resume or payment screenshot content is sent by our event code.</p>
-<p>आपकी अनुमति से ही Meta Pixel वेबसाइट विज़िट व बटन क्लिक्स मापेगा। मना करने पर भी वेबसाइट पूरी तरह काम करेगी।</p>
+<p>With your permission, we use Meta Pixel to measure consent acceptance, website visits, resume and policy previews, and outbound contact clicks. Meta may use cookies/device and page information for ad measurement. No resume or payment screenshot content is sent by our event code.</p>
+<p>आपकी अनुमति से ही Meta Pixel आपकी सहमति देने, वेबसाइट विज़िट और बटन क्लिक्स की गिनती करेगा। मना करने पर भी वेबसाइट पूरी तरह काम करेगी।</p>
 <div class="mras-choice"><button type="button" id="mras-allow">Allow / अनुमति दें</button><button type="button" id="mras-deny">Decline / मना करें</button></div>
 </aside>
 <script>
@@ -509,8 +509,12 @@ function report(kind,params){
 }
 window.MRATracking=Object.freeze({report});
 function choose(v){
+ const newlyGranted=v==='granted'&&preference()!=='granted';
  save(v);consent=v==='granted';banner.hidden=true;
- if(consent)start();
+ if(consent){
+   start();
+   if(newlyGranted&&started&&typeof window.fbq==='function')fbq('trackCustom','CookieConsentAccepted');
+ }
  else if(started&&typeof window.fbq==='function'){
    fbq('consent','revoke');
    pageSent=false;
